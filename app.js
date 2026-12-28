@@ -71,6 +71,18 @@ form.addEventListener("submit", (event) => {
     ? "A próxima etapa é consultar lojas e fontes autorizadas para comparar o valor do novo com o usado."
     : "A próxima etapa é localizar ofertas reais, comparar o estado e os detalhes do produto e avaliar sinais de confiabilidade do anúncio.";
 
+  const searchQuery = isFindingNew
+    ? `${name} novo ${category}`
+    : `${name} usado ${category}`;
+  const searchUrl = isFindingNew
+    ? `https://www.google.com/search?tbm=shop&hl=pt-BR&gl=br&q=${encodeURIComponent(searchQuery)}`
+    : `https://www.google.com/search?hl=pt-BR&gl=br&q=${encodeURIComponent(`${searchQuery} comprar`)}`;
+  const externalSearch = document.querySelector("#external-search");
+  externalSearch.href = searchUrl;
+  externalSearch.textContent = isFindingNew
+    ? "Pesquisar produto novo no Google Shopping ↗"
+    : "Pesquisar anúncios usados no Google ↗";
+
   document.querySelector("#integration-message").textContent = isFindingNew
     ? "O PriceTracker ainda não está conectado a catálogos de lojas. Nenhum preço novo será inventado: precisamos integrar fontes reais antes de apresentar resultados."
     : "O PriceTracker ainda não está conectado a marketplaces. A busca por ofertas e a análise de confiabilidade só poderão acontecer quando tivermos acesso a anúncios reais e dados verificáveis.";
