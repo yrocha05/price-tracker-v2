@@ -785,3 +785,19 @@ footer .brand-mark {
   line-height: 1.6;
   text-align: center;
 }
+
+
+.external-search {
+  width: 100%;
+  margin-top: 12px;
+  text-align: center;
+  gap: 8px;
+}
+
+.external-search-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: center;
+}
