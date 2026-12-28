@@ -801,3 +801,17 @@ footer .brand-mark {
   line-height: 1.6;
   text-align: center;
 }
+
+
+/* Resultados reais de ofertas */
+.offers-section { margin-top: 20px; }
+.offers-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; color:#f2f3fa; font-size:12px; }
+.offers-heading span { color:var(--muted); font-size:10px; }
+.offers-list { display:grid; gap:10px; }
+.offer-card { padding:13px; border:1px solid var(--line); border-radius:9px; background:#171d32; }
+.offer-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.offer-card b { color:#f2f3fa; font-size:11px; }
+.offer-price { color:var(--mint) !important; font:600 18px var(--display) !important; white-space:nowrap; }
+.offer-meta { margin:6px 0 10px; color:var(--muted); font-size:10px; line-height:1.5; }
+.offer-link { color:#b8adff; font-size:10px; font-weight:700; }
+.no-offers { margin-top:16px; padding:12px; border:1px dashed #414866; border-radius:9px; color:var(--muted); font-size:10px; line-height:1.6; }
