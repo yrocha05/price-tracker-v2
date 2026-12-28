@@ -1,51 +1,95 @@
 # PriceTracker V2
 
-Plataforma geral para comparar preços de produtos, avaliar ofertas e ajudar pessoas a comprar com mais informação.
+Plataforma para comparar preços de produtos, avaliar ofertas e ajudar pessoas a comprar com mais informação.
 
-## Protótipo web atual
+## Tecnologias
 
-Interface responsiva em HTML, CSS e JavaScript. O usuário informa o produto e apenas um valor conhecido, escolhendo o tipo de pesquisa:
+- Java 25
+- Spring Boot 4.2.0
+- Maven
+- Spring Web MVC
+- Spring Data JPA / Hibernate
+- H2 Database
+- HTML, CSS e JavaScript
 
-- **Tenho o preço de um usado:** preparar uma pesquisa de preço do produto novo.
-- **Tenho o preço de referência do novo:** preparar uma pesquisa por anúncios usados mais baratos, com análise de confiabilidade.
+## Estrutura atual
 
-A interface registra a intenção e mostra o que será pesquisado. A busca de ofertas reais ainda não está ativa.
+O backend recebe as pesquisas do site, valida os dados e salva cada pesquisa no banco H2. A API devolve um link para abrir o Google Shopping (produto novo) ou a Pesquisa Google (produto usado).
 
-## Limitações explícitas
+A pesquisa externa ainda não importa automaticamente preços ou anúncios. Nenhum resultado é inventado.
 
-- A pesquisa externa abre o Google Shopping para produtos novos e a Pesquisa Google para anúncios usados.
-- Não importa automaticamente os resultados externos nem extrai preços nesta etapa.
-- Não inventa preços, anúncios ou reputação de vendedores.
-- Não calcula ICC nem declara um anúncio confiável sem evidências.
-- A análise de confiabilidade deverá considerar dados reais, como consistência entre título, fotos e especificações, histórico disponível, informações do vendedor e qualidade/atualidade da fonte.
+## Executar no GitHub Codespaces
 
-## Arquitetura planejada
+1. Abra o repositório no GitHub Codespaces.
+2. Aguarde a configuração do ambiente Java 25.
+3. No terminal, execute:
 
-- Backend: Java 25 + Spring Boot + Maven.
-- Banco local de desenvolvimento: H2.
-- Banco de produção: PostgreSQL.
-- Persistência: Spring Data JPA / Hibernate.
-- Frontend inicial: HTML, CSS e JavaScript.
-- Futuro aplicativo Android consumirá a mesma API.
+```bash
+mvn spring-boot:run
+```
 
-## Executar
+4. Aguarde o Spring Boot iniciar.
+5. Abra a porta 8080 na aba **Ports** do Codespaces.
+6. Acesse a aplicação pelo endereço encaminhado pelo Codespaces.
 
-Abra `index.html` no navegador. Não é necessário instalar dependências.
+A página web é servida pelo próprio Spring Boot. Não abra o `index.html` diretamente como arquivo, pois nesse caso a API não estará disponível.
+
+## Endpoints
+
+### Verificar se a API está funcionando
+
+`GET /api/v1/health`
+
+Exemplo de resposta:
+
+```json
+{
+  "application": "PriceTracker",
+  "status": "UP"
+}
+```
+
+### Registrar uma pesquisa
+
+`POST /api/v1/comparisons`
+
+Exemplo de corpo para pesquisar o preço novo:
+
+```json
+{
+  "productName": "PlayStation 5 Slim",
+  "category": "Games e consoles",
+  "mode": "FIND_NEW",
+  "knownPrice": 1800.00,
+  "conditionType": "used",
+  "listingUrl": null
+}
+```
+
+Para procurar usados abaixo de uma referência, use `"mode": "FIND_USED"`.
+
+### Banco H2
+
+- URL JDBC: `jdbc:h2:file:./data/pricetracker`
+- Usuário: `sa`
+- Senha: vazia
+- Console: `/h2-console`
+
+O banco é persistido na pasta `data`, que não é enviada ao Git.
 
 ## Próximas etapas
 
-1. Criar a API Spring Boot e o modelo de produtos/anúncios.
-2. Conectar a interface à API.
-3. Integrar uma fonte estruturada de resultados do Google Shopping com plano gratuito, se disponível e adequado aos termos do provedor (ex.: HasData anuncia 100 pesquisas/mês no plano free).
+1. Testar a API e confirmar persistência no H2.
+2. Criar listagem e consulta do histórico de pesquisas.
+3. Integrar uma fonte estruturada e gratuita de resultados do Google Shopping, respeitando os limites e termos do provedor.
 4. Integrar fontes autorizadas de anúncios usados.
-5. Normalizar produto, modelo, condição, preço, frete e origem do anúncio.
-6. Implementar a análise de confiabilidade e o ICC com critérios separados.
-7. Adicionar histórico de preços, detector de anúncios suspeitos, favoritos e alertas.
+5. Normalizar produtos, modelos, condições, preços, frete e origem.
+6. Implementar análise de confiabilidade e ICC.
 
 ## Princípios
 
-- Usar `BigDecimal` para valores monetários no backend.
-- Não inventar modelos, preços ou dados de anúncios.
+- Usar `BigDecimal` para dinheiro.
+- Não inventar modelos, preços ou anúncios.
 - Separar confiança de reconhecimento, equivalência do produto, qualidade/atualidade dos anúncios e cobertura de comparáveis.
-- Tratar correções de usuários como sinais que precisam de validação.
-- Integrar marketplaces por APIs e fontes autorizadas; oferecer entrada manual quando não houver integração.
+- Tratar correções dos usuários como sinais que precisam de validação.
+- Manter chaves de API fora do código e do Git.
