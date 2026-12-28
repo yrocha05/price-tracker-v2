@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 @Service
 public class ComparisonService {
@@ -43,9 +44,12 @@ public class ComparisonService {
                 saved.getCategory(),
                 saved.getMode(),
                 saved.getKnownPrice(),
-                "SEARCH_LINK_READY",
+                "SOURCE_NOT_CONFIGURED",
                 message,
                 searchUrl,
+                List.of(),
+                null,
+                null,
                 saved.getCreatedAt()
         );
     }
