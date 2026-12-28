@@ -28,7 +28,7 @@ function updateModeFields() {
   conditionLabel.hidden = !isFindingNew;
 }
 
-function showError(message) {
+function renderOffers(offers = []) {\n  const section = document.querySelector("#offers-section");\n  const list = document.querySelector("#offers-list");\n  const emptyState = document.querySelector("#no-offers");\n  list.replaceChildren();\n\n  if (!Array.isArray(offers) || offers.length === 0) {\n    section.hidden = true;\n    emptyState.hidden = false;\n    document.querySelector("#offers-count").textContent = "0 ofertas";\n    return;\n  }\n\n  emptyState.hidden = true;\n  section.hidden = false;\n  document.querySelector("#offers-count").textContent = `${offers.length} oferta(s)`;\n\n  offers.forEach((offer) => {\n    const card = document.createElement("article");\n    card.className = "offer-card";\n\n    const top = document.createElement("div");\n    top.className = "offer-card-top";\n    const merchant = document.createElement("b");\n    merchant.textContent = offer.merchant || "Loja não identificada";\n    const price = document.createElement("b");\n    price.className = "offer-price";\n    price.textContent = money.format(Number(offer.price));\n    top.append(merchant, price);\n\n    const meta = document.createElement("p");\n    meta.className = "offer-meta";\n    meta.textContent = [offer.condition, offer.shippingPrice != null ? `Frete: ${money.format(Number(offer.shippingPrice))}` : null, offer.collectedAt ? `Consultado em ${new Date(offer.collectedAt).toLocaleString("pt-BR")}` : null].filter(Boolean).join(" · ");\n    card.append(top, meta);\n\n    if (offer.productUrl) {\n      const link = document.createElement("a");\n      link.className = "offer-link";\n      link.href = offer.productUrl;\n      link.target = "_blank";\n      link.rel = "noopener noreferrer";\n      link.textContent = "Ver oferta na loja ↗";\n      card.append(link);\n    }\n    list.append(card);\n  });\n}\n\nfunction showError(message) {
   document.querySelector("#empty").hidden = true;
   document.querySelector("#output").hidden = false;
   document.querySelector("#status").textContent = "NÃO FOI POSSÍVEL REGISTRAR";
@@ -38,7 +38,7 @@ function showError(message) {
   document.querySelector("#known-value").textContent = "";
   document.querySelector("#target-title").textContent = "Verifique a conexão com o backend";
   document.querySelector("#target-description").textContent = message;
-  document.querySelector("#external-search").hidden = true;
+  document.querySelector("#external-search").hidden = true;\n  document.querySelector("#offers-section").hidden = true;\n  document.querySelector("#no-offers").hidden = true;
   document.querySelector("#integration-message").textContent =
     "Confira se o Spring Boot está em execução no Codespaces e tente novamente.";
 }
