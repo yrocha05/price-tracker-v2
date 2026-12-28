@@ -13,7 +13,8 @@ A interface registra a intenção e mostra o que será pesquisado. A busca de of
 
 ## Limitações explícitas
 
-- Não consulta lojas ou marketplaces automaticamente nesta etapa.
+- A pesquisa externa abre o Google Shopping para produtos novos e a Pesquisa Google para anúncios usados.
+- Não importa automaticamente os resultados externos nem extrai preços nesta etapa.
 - Não inventa preços, anúncios ou reputação de vendedores.
 - Não calcula ICC nem declara um anúncio confiável sem evidências.
 - A análise de confiabilidade deverá considerar dados reais, como consistência entre título, fotos e especificações, histórico disponível, informações do vendedor e qualidade/atualidade da fonte.
@@ -35,10 +36,11 @@ Abra `index.html` no navegador. Não é necessário instalar dependências.
 
 1. Criar a API Spring Boot e o modelo de produtos/anúncios.
 2. Conectar a interface à API.
-3. Integrar fontes de preços autorizadas para produtos novos e usados.
-4. Normalizar produto, modelo, condição, preço, frete e origem do anúncio.
-5. Implementar a análise de confiabilidade e o ICC com critérios separados.
-6. Adicionar histórico de preços, detector de anúncios suspeitos, favoritos e alertas.
+3. Integrar uma fonte estruturada de resultados do Google Shopping com plano gratuito, se disponível e adequado aos termos do provedor (ex.: HasData anuncia 100 pesquisas/mês no plano free).
+4. Integrar fontes autorizadas de anúncios usados.
+5. Normalizar produto, modelo, condição, preço, frete e origem do anúncio.
+6. Implementar a análise de confiabilidade e o ICC com critérios separados.
+7. Adicionar histórico de preços, detector de anúncios suspeitos, favoritos e alertas.
 
 ## Princípios
 
