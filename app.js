@@ -1,0 +1,24 @@
+const form = document.querySelector("#form");
+const money = new Intl.NumberFormat("pt-BR", {style:"currency",currency:"BRL"});
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.querySelector("#name").value.trim();
+  const category = document.querySelector("#category").value;
+  const condition = document.querySelector("#condition").value;
+  const asking = Number(document.querySelector("#asking").value);
+  const reference = Number(document.querySelector("#reference").value);
+  const url = document.querySelector("#url").value.trim();
+  if (!name || !Number.isFinite(asking) || !Number.isFinite(reference) || asking <= 0 || reference <= 0) return;
+  const difference = reference - asking;
+  const percentage = difference / reference * 100;
+  document.querySelector("#empty").hidden = true;
+  document.querySelector("#output").hidden = false;
+  document.querySelector("#status").textContent = "ANÁLISE MANUAL";
+  document.querySelector("#out-name").textContent = name;
+  document.querySelector("#out-meta").textContent = [category,condition,url ? "link informado" : ""].filter(Boolean).join(" · ");
+  document.querySelector("#percent").textContent = (percentage > 0 ? "+" : "") + percentage.toFixed(1).replace(".",",") + "%";
+  document.querySelector("#caption").textContent = percentage > 0 ? "abaixo do preço de referência informado" : percentage < 0 ? "acima do preço de referência informado" : "igual ao preço de referência informado";
+  document.querySelector("#out-asking").textContent = money.format(asking);
+  document.querySelector("#out-reference").textContent = money.format(reference);
+  document.querySelector("#out-difference").textContent = (difference > 0 ? "−" : difference < 0 ? "+" : "") + money.format(Math.abs(difference));
+});
