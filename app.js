@@ -28,7 +28,55 @@ function updateModeFields() {
   conditionLabel.hidden = !isFindingNew;
 }
 
-function renderOffers(offers = []) {\n  const section = document.querySelector("#offers-section");\n  const list = document.querySelector("#offers-list");\n  const emptyState = document.querySelector("#no-offers");\n  list.replaceChildren();\n\n  if (!Array.isArray(offers) || offers.length === 0) {\n    section.hidden = true;\n    emptyState.hidden = false;\n    document.querySelector("#offers-count").textContent = "0 ofertas";\n    return;\n  }\n\n  emptyState.hidden = true;\n  section.hidden = false;\n  document.querySelector("#offers-count").textContent = `${offers.length} oferta(s)`;\n\n  offers.forEach((offer) => {\n    const card = document.createElement("article");\n    card.className = "offer-card";\n\n    const top = document.createElement("div");\n    top.className = "offer-card-top";\n    const merchant = document.createElement("b");\n    merchant.textContent = offer.merchant || "Loja não identificada";\n    const price = document.createElement("b");\n    price.className = "offer-price";\n    price.textContent = money.format(Number(offer.price));\n    top.append(merchant, price);\n\n    const meta = document.createElement("p");\n    meta.className = "offer-meta";\n    meta.textContent = [offer.condition, offer.shippingPrice != null ? `Frete: ${money.format(Number(offer.shippingPrice))}` : null, offer.collectedAt ? `Consultado em ${new Date(offer.collectedAt).toLocaleString("pt-BR")}` : null].filter(Boolean).join(" · ");\n    card.append(top, meta);\n\n    if (offer.productUrl) {\n      const link = document.createElement("a");\n      link.className = "offer-link";\n      link.href = offer.productUrl;\n      link.target = "_blank";\n      link.rel = "noopener noreferrer";\n      link.textContent = "Ver oferta na loja ↗";\n      card.append(link);\n    }\n    list.append(card);\n  });\n}\n\nfunction showError(message) {
+function renderOffers(offers = []) {
+  const section = document.querySelector("#offers-section");
+  const list = document.querySelector("#offers-list");
+  const emptyState = document.querySelector("#no-offers");
+  list.replaceChildren();
+
+  if (!Array.isArray(offers) || offers.length === 0) {
+    section.hidden = true;
+    emptyState.hidden = false;
+    document.querySelector("#offers-count").textContent = "0 ofertas";
+    return;
+  }
+
+  emptyState.hidden = true;
+  section.hidden = false;
+  document.querySelector("#offers-count").textContent = `${offers.length} oferta(s)`;
+
+  offers.forEach((offer) => {
+    const card = document.createElement("article");
+    card.className = "offer-card";
+
+    const top = document.createElement("div");
+    top.className = "offer-card-top";
+    const merchant = document.createElement("b");
+    merchant.textContent = offer.merchant || "Loja não identificada";
+    const price = document.createElement("b");
+    price.className = "offer-price";
+    price.textContent = money.format(Number(offer.price));
+    top.append(merchant, price);
+
+    const meta = document.createElement("p");
+    meta.className = "offer-meta";
+    meta.textContent = [offer.condition, offer.shippingPrice != null ? `Frete: ${money.format(Number(offer.shippingPrice))}` : null, offer.collectedAt ? `Consultado em ${new Date(offer.collectedAt).toLocaleString("pt-BR")}` : null].filter(Boolean).join(" · ");
+    card.append(top, meta);
+
+    if (offer.productUrl) {
+      const link = document.createElement("a");
+      link.className = "offer-link";
+      link.href = offer.productUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Ver oferta na loja ↗";
+      card.append(link);
+    }
+    list.append(card);
+  });
+}
+
+function showError(message) {
   document.querySelector("#empty").hidden = true;
   document.querySelector("#output").hidden = false;
   document.querySelector("#status").textContent = "NÃO FOI POSSÍVEL REGISTRAR";
@@ -38,7 +86,9 @@ function renderOffers(offers = []) {\n  const section = document.querySelector("
   document.querySelector("#known-value").textContent = "";
   document.querySelector("#target-title").textContent = "Verifique a conexão com o backend";
   document.querySelector("#target-description").textContent = message;
-  document.querySelector("#external-search").hidden = true;\n  document.querySelector("#offers-section").hidden = true;\n  document.querySelector("#no-offers").hidden = true;
+  document.querySelector("#external-search").hidden = true;
+  document.querySelector("#offers-section").hidden = true;
+  document.querySelector("#no-offers").hidden = true;
   document.querySelector("#integration-message").textContent =
     "Confira se o Spring Boot está em execução no Codespaces e tente novamente.";
 }
@@ -123,6 +173,7 @@ form.addEventListener("submit", async (event) => {
 
     document.querySelector("#integration-message").textContent =
       `Pesquisa #${result.searchId} salva no banco H2. A abertura do Google funciona, mas a importação automática de ofertas ainda será implementada.`;
+    renderOffers(result.offers);
   } catch (error) {
     showError(error.message || "O backend não respondeu.");
   } finally {

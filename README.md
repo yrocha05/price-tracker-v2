@@ -22,14 +22,16 @@ A pesquisa externa ainda não importa automaticamente preços ou anúncios. Nenh
 
 1. Abra o repositório no GitHub Codespaces.
 2. Aguarde a configuração do ambiente Java 25.
-3. No terminal, execute:
+3. No terminal, execute (o primeiro uso baixa o Maven automaticamente):
 
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 4. Aguarde o Spring Boot iniciar.
 5. Abra a porta 8080 na aba **Ports** do Codespaces.
+
+Em um terminal Windows, use `mvnw.cmd spring-boot:run`.
 6. Acesse a aplicação pelo endereço encaminhado pelo Codespaces.
 
 A página web é servida pelo próprio Spring Boot. Não abra o `index.html` diretamente como arquivo, pois nesse caso a API não estará disponível.
